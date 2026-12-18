@@ -61,6 +61,60 @@ public class Main {
                     accountName[accountIndex] = newName;
                     System.out.println("\nCustomer Name Updated Successfully From " + temp + " To " + newName + "! \n");
                 }
+                System.out.println("======================================================");
+            } else if (option == 3) {
+                System.out.println("\n Check Customer Account Balance \n Menu -->>");
+                System.out.print("\nEnter Customer Account Number : ");
+                int accountIndex;
+                accountIndex = sc.nextInt();
+
+                if (accountIndex > size) {
+                    System.out.println("\n Invalid Account Number !\n");
+                    System.out.println("Terminating the Program !..... \n");
+                } else {
+                    System.out.println(accountName[accountIndex] + "\nCustomer Account Balance : "
+                            + accountBalance[accountIndex] + "Rs \n");
+                }
+                System.out.println("======================================================");
+            } else if (option == 4) {
+                System.out.println("\n Update Customer Account Balance \n Menu -->>");
+                System.out.println("\n Enter Customer Account Number : ");
+
+                int accountIndex;
+                accountIndex = sc.nextInt();
+
+                if (accountIndex > size) {
+                    System.out.println("\n Invalid Account Number !\n");
+                    System.out.println("Terminating the Program !..... \n");
+                } else {
+                    System.out.println("\n Enter the amount to be deposited : ");
+                    double amt = sc.nextDouble();
+
+                    accountBalance[accountIndex] += amt;
+                    System.out
+                            .println("\nCustomer Account Balance Updated Successfully ! \n" + accountName[accountIndex]
+                                    + "\n Your Updated Balance is : " + accountBalance[accountIndex] + "Rs \n");
+                }
+                System.out.println("======================================================");
+            } else if (option == 5) {
+                System.out.println("\n Summary of All Customer Account Balance \n Menu -->>");
+                for (int i = 100; i < size; i++) {
+                    System.out.println("Account Number : " + i);
+                    System.out.println("Account Name : " + accountName[i]);
+                    System.out.println("Account Balance : " + accountBalance[i] + "Rs \n");
+                }
+                System.out.println("======================================================");
+            } else if (option == 6) {
+                System.out.println("\n Exiting the banking app !\n");
+                System.out.println("Developed By : Diptaman Das \n");
+                System.out.println("Thank You For Using The Banking App !\n Built in Bangladesh \n");
+                infiniteLoop = false;
+            } else {
+                System.out.println("\n Invalid Option !\n");
+                System.out.println("Terminating the Program !..... \n");
+                System.out.println("Developed By : Diptaman Das \n");
+                System.out.println("Thank You For Selecting The Banking App !\n Built in Bangladesh \n");
+                infiniteLoop = false;
             }
         }
     }
